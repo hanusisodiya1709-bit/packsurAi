@@ -1,0 +1,215 @@
+{
+  "categories": {
+    "food": {
+      "display_name": "Food / Packaged Commodity (FSSAI)",
+      "mandatory_fields": [
+        "product_name",
+        "mrp",
+        "net_quantity",
+        "manufacture_date",
+        "manufacturer_details",
+        "consumer_care",
+        "fssai_license",
+        "ingredients",
+        "nutritional_info",
+        "veg_nonveg"
+      ]
+    },
+    "cosmetics": {
+      "display_name": "Cosmetics & Personal Care",
+      "mandatory_fields": [
+        "product_name",
+        "mrp",
+        "net_quantity",
+        "manufacture_date",
+        "manufacturer_details",
+        "consumer_care",
+        "batch_number",
+        "expiry_date",
+        "ingredients"
+      ]
+    },
+    "electronics": {
+      "display_name": "Electrical & Electronic Goods",
+      "mandatory_fields": [
+        "product_name",
+        "mrp",
+        "net_quantity",
+        "manufacture_date",
+        "manufacturer_details",
+        "consumer_care",
+        "country_of_origin",
+        "specifications"
+      ]
+    },
+    "general": {
+      "display_name": "General Packaged Commodity",
+      "mandatory_fields": [
+        "product_name",
+        "mrp",
+        "net_quantity",
+        "manufacture_date",
+        "manufacturer_details",
+        "consumer_care"
+      ]
+    }
+  },
+  "rules": {
+    "LM_001": {
+      "id": "LM_001",
+      "field": "mrp",
+      "title": "Retail Sale Price (MRP)",
+      "description": "Maximum Retail Price (MRP) must be declared clearly including of all taxes.",
+      "severity": "CRITICAL",
+      "weight": 15,
+      "validation": {
+        "pattern": "(?i)mrp|max(\\.)?\\s*retail|price|rs(\\.)?|inr|₹",
+        "format": "MRP Rs XX.XX or ₹XX.XX (inclusive of all taxes)"
+      }
+    },
+    "LM_002": {
+      "id": "LM_002",
+      "field": "net_quantity",
+      "title": "Net Quantity",
+      "description": "Net quantity must be declared in standard metric units (g, kg, ml, l, m, cm, or pcs/N/U).",
+      "severity": "CRITICAL",
+      "weight": 15,
+      "validation": {
+        "pattern": "(?i)\\b\\d+(\\.\\d+)?\\s*(g|kg|ml|l|m|cm|pcs|n|units|u)\\b",
+        "format": "e.g., 'Net Qty: 200 g', 'Net Vol: 100 ml'"
+      }
+    },
+    "LM_003": {
+      "id": "LM_003",
+      "field": "manufacture_date",
+      "title": "Date of Manufacture/Packaging",
+      "description": "The month and year in which the commodity is manufactured or packed must be clearly visible.",
+      "severity": "MAJOR",
+      "weight": 10,
+      "validation": {
+        "pattern": "(?i)(mfg|pkd|pack|date|month|year|mfd)\\b.*\\b(19|20)\\d{2}\\b|\\b\\d{2}[/-]\\d{4}\\b|\\b\\d{2}[/-]\\d{2}\\b",
+        "format": "MM/YYYY or Month YYYY"
+      }
+    },
+    "LM_004": {
+      "id": "LM_004",
+      "field": "manufacturer_details",
+      "title": "Manufacturer Name and Address",
+      "description": "Name and complete address of the manufacturer, packer, or importer must be declared.",
+      "severity": "CRITICAL",
+      "weight": 15,
+      "validation": {
+        "pattern": "(?i)mfg\\s+by|manufactured\\s+by|packed\\s+by|marketed\\s+by|address|corp(\\.)?\\s*office|ind\\.\\s*area",
+        "format": "Full corporate details including street address"
+      }
+    },
+    "LM_005": {
+      "id": "LM_005",
+      "field": "consumer_care",
+      "title": "Consumer Helpline & Contact",
+      "description": "Consumer helpline number, email address, and contact address/name of designated grievance officer are mandatory.",
+      "severity": "CRITICAL",
+      "weight": 10,
+      "validation": {
+        "pattern": "(?i)consumer|care|helpline|toll\\s*free|customer|grievance|feedback|1800\\b|\\b[\\w\\.-]+@[\\w\\.-]+\\.\\w{2,4}\\b",
+        "format": "Helpline phone number AND grievance email/contact details"
+      }
+    },
+    "LM_006": {
+      "id": "LM_006",
+      "field": "fssai_license",
+      "title": "FSSAI License Number",
+      "description": "A valid 14-digit FSSAI registration/license number must be declared along with the FSSAI logo (for food items).",
+      "severity": "CRITICAL",
+      "weight": 15,
+      "validation": {
+        "pattern": "\\b\\d{14}\\b|fssai|lic(\\.)?\\s*(no|num)",
+        "format": "14-digit number (e.g. Lic No. 12345678901234)"
+      }
+    },
+    "LM_007": {
+      "id": "LM_007",
+      "field": "ingredients",
+      "title": "List of Ingredients",
+      "description": "Ingredients listed in descending order of weight or volume (mandatory for Food and Cosmetics).",
+      "severity": "MAJOR",
+      "weight": 10,
+      "validation": {
+        "pattern": "(?i)ingredients|contains|composition",
+        "format": "Ingredients: Ingredient A, Ingredient B, ..."
+      }
+    },
+    "LM_008": {
+      "id": "LM_008",
+      "field": "nutritional_info",
+      "title": "Nutritional Information",
+      "description": "Nutritional facts panel showing energy, protein, carbohydrates, sugar, and fat content (mandatory for Food).",
+      "severity": "MAJOR",
+      "weight": 10,
+      "validation": {
+        "pattern": "(?i)nutrition|energy|kcal|fat|carbs|protein|sugar|calories",
+        "format": "Nutritional Value table per 100g/serving"
+      }
+    },
+    "LM_009": {
+      "id": "LM_009",
+      "field": "veg_nonveg",
+      "title": "Veg/Non-Veg Logo",
+      "description": "Green square with a green dot (Veg) or brown square with a brown dot (Non-Veg) must be present on the food panel.",
+      "severity": "MAJOR",
+      "weight": 10,
+      "validation": {
+        "pattern": "(?i)veg|non-veg|green\\s*dot|brown\\s*dot|vegetarian|non\\s*vegetarian",
+        "format": "Visual logo or text declaring vegetarian status"
+      }
+    },
+    "LM_010": {
+      "id": "LM_010",
+      "field": "batch_number",
+      "title": "Batch/Lot Code",
+      "description": "Batch number, lot number, or code must be marked on cosmetics/packaged goods.",
+      "severity": "MAJOR",
+      "weight": 5,
+      "validation": {
+        "pattern": "(?i)batch|lot|b\\.?no|l\\.?no|code",
+        "format": "Batch No. or B.No. XXX"
+      }
+    },
+    "LM_011": {
+      "id": "LM_011",
+      "field": "expiry_date",
+      "title": "Expiry/Best Before Date",
+      "description": "Expiry, best before date, or period after opening must be stated (especially cosmetics/food).",
+      "severity": "CRITICAL",
+      "weight": 10,
+      "validation": {
+        "pattern": "(?i)exp(\\.)?|expiry|best\\s*before|use\\s*by|use\\s*before",
+        "format": "Best Before/Use By MM/YYYY or months from packing"
+      }
+    },
+    "LM_012": {
+      "id": "LM_012",
+      "field": "country_of_origin",
+      "title": "Country of Origin",
+      "description": "Country of origin must be declared for imported products, electronics, etc.",
+      "severity": "MAJOR",
+      "weight": 10,
+      "validation": {
+        "pattern": "(?i)origin|made\\s+in|product\\s+of|imported\\s+from|india|china|vietnam|thailand",
+        "format": "e.g., 'Made in India' or 'Country of Origin: India'"
+      }
+    },
+    "LM_013": {
+      "id": "LM_013",
+      "field": "specifications",
+      "title": "Electrical Specifications",
+      "description": "Voltage, frequency, wattage, size, and other technical dimensions (mandatory for Electronics).",
+      "severity": "MAJOR",
+      "weight": 10,
+      "validation": {
+        "pattern": "(?i)voltage|watt|hz|power|ampere|input|output|\\b\\d+\\s*(v|w|hz|a)\\b",
+        "format": "e.g., 'Voltage: 220-240V', 'Power: 40W'"
+      }
+    }
+  }
+}
