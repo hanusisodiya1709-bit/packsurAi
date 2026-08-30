@@ -443,7 +443,7 @@
     function App() {
       const [currentTab, setCurrentTab] = useState('dashboard');
       const [historyList, setHistoryList] = useState([]);
-      const [rulesConfig, setRulesConfig] = useState(null);
+      const [rulesConfig, setRulesConfig] = useState(RULES_MATRIX);
       const [activeSubTab, setActiveSubTab] = useState('overview'); // overview, compliance, health, compare
       
       const [uploadedFiles, setUploadedFiles] = useState({ front: null, back: null, left: null, right: null });
@@ -508,9 +508,12 @@
           if (res.ok) {
             const data = await res.json();
             setRulesConfig(data);
+          } else {
+            setRulesConfig(RULES_MATRIX);
           }
         } catch (e) {
           console.error("Error fetching rules matrix:", e);
+          setRulesConfig(RULES_MATRIX);
         }
       };
 
@@ -1767,7 +1770,7 @@
                                     rel="noopener noreferrer" 
                                     className="inline-flex items-center gap-1 bg-emerald-605/90 hover:bg-emerald-500 text-white text-[10px] font-bold px-3 py-1.5 rounded transition"
                                   >
-                                    View Product 🛒
+                                    Buy Suggested Alternative Product 🛒
                                   </a>
                                 </div>
                               )}
