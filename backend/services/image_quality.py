@@ -35,18 +35,18 @@ def analyze_image_quality(image_bytes: bytes) -> dict:
 
         # 1. Blur Detection (Variance of Laplacian)
         # Higher score = sharper image. Usually, scores below 80-100 are blurry.
-        laplacian_var = cv2.Laplacian(gray, cv2.CV_64F).var()
-        is_blurry = laplacian_var < 70.0
+        laplacian_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+        is_blurry = bool(laplacian_var < 70.0)
 
         # 2. Brightness (Mean pixel intensity)
         # Scale: 0 (black) to 255 (white). Below 50 is too dark, above 220 is washed out.
         brightness = float(np.mean(gray))
-        is_poor_lighting = brightness < 45.0 or brightness > 230.0
+        is_poor_lighting = bool(brightness < 45.0 or brightness > 230.0)
 
         # 3. Contrast (Standard deviation of pixel intensity)
         # Below 20 indicates very flat lighting / low contrast.
         contrast = float(np.std(gray))
-        is_low_contrast = contrast < 15.0
+        is_low_contrast = bool(contrast < 15.0)
 
         # Overall recommendation
         status = "PASS"
